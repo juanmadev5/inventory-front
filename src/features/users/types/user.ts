@@ -1,10 +1,6 @@
-import { Role } from '../../../shared/types/role';
+import type { Role } from '../../../shared/types/role';
 
-export const ROLE_LABELS: Record<Role, string> = {
-  [Role.Staff]: 'Operador',
-  [Role.Manager]: 'Encargado',
-  [Role.Admin]: 'Administrador',
-};
+export { ROLE_LABELS } from '../../../shared/types/role';
 
 export interface User {
   id: string;

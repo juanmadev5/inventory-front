@@ -1,28 +1,67 @@
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
 /*
- * Semantic color tokens, defined once per docs/conventions/styling.md.
+ * Semantic tokens, defined once per docs/conventions/styling.md.
  * Every component references these by role (bg-primary, text-danger, ...),
  * never the raw Tailwind palette or a hardcoded hex value.
+ *
+ * Direction: warehouse signage - graphite rack labels on a concrete floor, with safety
+ * yellow reserved for the one thing to act on (the primary action, the current location).
+ * Yellow is a fill colour only: text on it is always ink, and it is never used as text.
  */
 @theme {
-  --color-primary: #4f46e5;
-  --color-on-primary: #ffffff;
-  --color-secondary: #475569;
-  --color-accent: #0ea5e9;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-background: #f8fafc;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #f2b705;
+  --color-primary-hover: #dca604;
+  --color-on-primary: #1e262d;
+
+  /* The sidebar and other graphite surfaces, and the text placed on them. */
+  --color-ink: #1e262d;
+  --color-ink-raised: #2a343c;
+  --color-on-ink: #f4f5f3;
+  --color-on-ink-muted: #9aa5ad;
+
+  --color-secondary: #4a5560;
+  --color-accent: #2e6f95;
+  --color-success: #2f7d4f;
+  --color-warning: #a35f00;
+  --color-danger: #c2361f;
+
+  --color-background: #eceeeb;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
+  --color-surface-muted: #f5f6f4;
+  --color-text: #1e262d;
+  --color-text-muted: #5b6670;
+  --color-border: #d6dad5;
+  --color-border-strong: #b9bfb8;
+  --color-focus: #1e262d;
 }
 
 body {
   margin: 0;
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quantities line up digit under digit in every table. */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

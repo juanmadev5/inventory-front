@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
+import { BrandMark } from '../../../shared/components/BrandMark';
 import { FormField } from '../../../shared/components/FormField';
 import { InlineMessage } from '../../../shared/components/InlineMessage';
 import { ROUTES } from '../../../shared/config/routes';
@@ -46,34 +47,52 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-sm rounded-lg border border-border bg-surface p-6 shadow-sm">
-        <h1 className="mb-1 text-xl font-semibold text-text">Inventario</h1>
-        <p className="mb-6 text-sm text-text-muted">Ingresa tus credenciales para continuar.</p>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-          <FormField label="Correo" htmlFor="email" error={errors.email?.message}>
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              {...register('email')}
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
-          <FormField label="Contraseña" htmlFor="password" error={errors.password?.message}>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              {...register('password')}
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
-          {submitError && <InlineMessage message={submitError} tone="danger" />}
-          <button type="submit" disabled={isSubmitting} className={PRIMARY_BUTTON_CLASS_NAME}>
-            Iniciar sesión
-          </button>
-        </form>
+    <div className="grid min-h-screen bg-background md:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-ink p-10 md:flex">
+        <BrandMark on="ink" />
+        <p className="max-w-sm text-3xl leading-tight font-extrabold tracking-tight text-on-ink">
+          El stock de todos tus almacenes, al día.
+        </p>
+        <p className="text-sm text-on-ink-muted">
+          Catálogo, compras, ventas y conteos en un solo lugar.
+        </p>
+      </div>
+      <div className="flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-sm">
+          <div className="mb-8 md:hidden">
+            <BrandMark on="surface" />
+          </div>
+          <h1 className="mb-1 text-2xl font-extrabold tracking-tight text-text">Iniciar sesión</h1>
+          <p className="mb-8 text-sm text-text-muted">Usa el correo y la contraseña de tu cuenta.</p>
+          <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+            <FormField label="Correo" htmlFor="email" error={errors.email?.message}>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                {...register('email')}
+                className={INPUT_CLASS_NAME}
+              />
+            </FormField>
+            <FormField label="Contraseña" htmlFor="password" error={errors.password?.message}>
+              <input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                {...register('password')}
+                className={INPUT_CLASS_NAME}
+              />
+            </FormField>
+            {submitError && <InlineMessage message={submitError} tone="danger" />}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`${PRIMARY_BUTTON_CLASS_NAME} py-2.5`}
+            >
+              Iniciar sesión
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

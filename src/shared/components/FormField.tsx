@@ -10,8 +10,8 @@ interface FormFieldProps {
 
 export function FormField({ label, htmlFor, error, children }: FormFieldProps) {
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-text">
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={htmlFor} className="text-sm font-semibold text-text">
         {label}
       </label>
       {children}

@@ -20,7 +20,7 @@ export function AppLayout() {
       <Sidebar isOpen={isMobileNavOpen} onClose={() => setIsMobileNavOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onToggleNav={() => setIsMobileNavOpen((isOpen) => !isOpen)} />
-        <main className="flex flex-1 flex-col gap-4 p-4 md:p-6">
+        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-6 md:px-8 md:py-8">
           <Outlet />
         </main>
       </div>
