@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Inventario</title>
+    <script>
+      // Applies the saved (or system) theme before first paint, so a dark-mode user never
+      // sees a light flash. Keep the key in sync with THEME_STORAGE_KEY in
+      // src/shared/stores/themeStore.ts, which owns the theme once React is running.
+      (function () {
+        var storedTheme = localStorage.getItem('inventory-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : prefersDark
+              ? 'dark'
+              : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { BrandMark } from '../../../shared/components/BrandMark';
 import { FormField } from '../../../shared/components/FormField';
+import { ThemeToggle } from '../../../shared/components/ThemeToggle';
 import { InlineMessage } from '../../../shared/components/InlineMessage';
 import { ROUTES } from '../../../shared/config/routes';
 import { useAuth } from '../../../shared/hooks/useAuth';
@@ -57,7 +58,10 @@ export function LoginPage() {
           Catálogo, compras, ventas y conteos en un solo lugar.
         </p>
       </div>
-      <div className="flex items-center justify-center px-4 py-12">
+      <div className="relative flex items-center justify-center px-4 py-12">
+        <div className="absolute top-4 right-4">
+          <ThemeToggle on="surface" />
+        </div>
         <div className="w-full max-w-sm">
           <div className="mb-8 md:hidden">
             <BrandMark on="surface" />

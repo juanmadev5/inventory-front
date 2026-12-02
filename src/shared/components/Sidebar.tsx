@@ -4,6 +4,7 @@ import { ROUTES } from '../config/routes';
 import { useAuth } from '../hooks/useAuth';
 import { ROLE_LABELS, Role } from '../types/role';
 import { BrandMark } from './BrandMark';
+import { ThemeToggle } from './ThemeToggle';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           <NavLink to={ROUTES.dashboard} onClick={onClose}>
             <BrandMark on="ink" />
           </NavLink>
+          <ThemeToggle on="ink" />
         </div>
         <nav className="flex flex-1 flex-col gap-3.5 overflow-y-auto px-3 pb-4">
           {visibleNavGroups(hasRole).map((group) => (

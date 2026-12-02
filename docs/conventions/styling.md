@@ -48,8 +48,20 @@ Defined once in `src/index.css`'s `@theme` block - never the raw Tailwind palett
 | `text` / `text-muted` | Primary / secondary text |
 | `border` / `border-strong` | Dividers / input and button outlines |
 
-Referenced by role (`bg-primary`, `text-danger`), never by hue. Rebranding or adding dark
-mode later is a change to this one `@theme` block, not a project-wide find-and-replace.
+Referenced by role (`bg-primary`, `text-danger`), never by hue - which is what makes dark
+mode one block of CSS: `:root[data-theme='dark']` in `src/index.css` redefines the same
+tokens, and no component knows which theme is on. Never add `dark:` variants to a
+component; if something reads wrong in one theme, fix the token (e.g. `focus` exists
+because `ink` is near-black in the dark theme).
+
+## Light and dark theme
+
+- `shared/stores/themeStore.ts` owns the theme: the user's last choice (localStorage), else
+  the operating system's `prefers-color-scheme`. `ThemeToggle` switches it - next to the
+  brand at the top of the sidebar, and on the login screen.
+- An inline script in `index.html` applies the same choice before first paint, so a dark
+  user never sees a light flash. Its storage key must match `THEME_STORAGE_KEY`.
+- Check every visual change in both themes.
 
 ## Responsiveness
 

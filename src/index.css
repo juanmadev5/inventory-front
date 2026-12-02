@@ -39,6 +39,38 @@
   --color-focus: #1e262d;
 }
 
+/*
+ * Dark mode: the same roles, redefined - the warehouse at night. Set by
+ * shared/stores/themeStore.ts (and before first paint by index.html) as
+ * <html data-theme="dark">. Yellow keeps its job and its graphite text.
+ */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-ink: #0e1215;
+  --color-ink-raised: #1d252b;
+  --color-on-ink-muted: #8d989f;
+
+  --color-secondary: #a9b3ba;
+  --color-accent: #72b3da;
+  --color-success: #5cc185;
+  --color-warning: #e7a63f;
+  --color-danger: #f2735c;
+
+  --color-background: #151a1e;
+  --color-surface: #1c2328;
+  --color-surface-muted: #232c32;
+  --color-text: #e9ece8;
+  --color-text-muted: #9aa5ad;
+  --color-border: #2d373e;
+  --color-border-strong: #42505a;
+  --color-focus: #f2b705;
+}
+
 body {
   margin: 0;
   background-color: var(--color-background);
