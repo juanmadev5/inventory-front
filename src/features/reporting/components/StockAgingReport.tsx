@@ -12,6 +12,7 @@ import {
 } from '../../../shared/styles/classNames';
 import { endOfLocalDayIso, formatDateTime, formatOptional } from '../../../shared/utils/format';
 import { useStockAging } from '../hooks/useReports';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 interface StockAgingReportProps {
   warehouseOptions: SelectOption[];
@@ -77,7 +78,7 @@ export function StockAgingReport({
                 {data.items.map((row) => (
                   <tr key={`${row.productId}-${row.warehouseId}`} className={TABLE_ROW_CLASS_NAME}>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                      {productNameById.get(row.productId) ?? row.productId}
+                      <ProductLabel label={productNameById.get(row.productId) ?? row.productId} />
                     </td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                       {warehouseNameById.get(row.warehouseId) ?? row.warehouseId}

@@ -17,6 +17,7 @@ import { formatProductLabel } from '../../products/utils/productLabel';
 import { useWarehouseOptions } from '../../warehouses/hooks/useWarehouseOptions';
 import { useStockLevels } from '../hooks/useStockLevels';
 import { calculateQuantityAvailable } from '../utils/calculateQuantityAvailable';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 export function StockLevelListPage() {
   const { data, isLoading, error, page, setPage, filters, setFilters } = useStockLevels();
@@ -76,7 +77,7 @@ export function StockLevelListPage() {
                 {data.items.map((stockLevel) => (
                   <tr key={stockLevel.id} className={TABLE_ROW_CLASS_NAME}>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                      {productNameById.get(stockLevel.productId) ?? stockLevel.productId}
+                      <ProductLabel label={productNameById.get(stockLevel.productId) ?? stockLevel.productId} />
                     </td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                       {warehouseNameById.get(stockLevel.warehouseId) ?? stockLevel.warehouseId}

@@ -35,6 +35,7 @@ import {
 } from '../types/cycleCount';
 import { canApproveCycleCount, countedLineCount, isCycleCountOpen } from '../utils/cycleCountRules';
 import { CountLineInput } from './CountLineInput';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 type PendingAction = 'approve' | 'cancel';
 
@@ -150,7 +151,9 @@ export function CycleCountDetailPage() {
                       const productLabel = productNameById.get(line.productId) ?? line.productId;
                       return (
                         <tr key={line.id} className={TABLE_ROW_CLASS_NAME}>
-                          <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>{productLabel}</td>
+                          <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
+                            <ProductLabel label={productLabel} />
+                          </td>
                           <td className={`${TABLE_CELL_CLASS_NAME} text-right text-text`}>
                             {isCycleCountOpen(cycleCount.status) && hasRole(Role.Staff) ? (
                               <CountLineInput

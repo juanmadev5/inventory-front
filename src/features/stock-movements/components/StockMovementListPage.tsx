@@ -37,6 +37,7 @@ import {
 import { signedQuantity } from '../utils/movementRules';
 import { StockMovementFormDialog } from './StockMovementFormDialog';
 import { StockTransferDialog } from './StockTransferDialog';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 type OpenDialog = 'none' | 'movement' | 'transfer';
 
@@ -201,7 +202,7 @@ export function StockMovementListPage() {
                         {STOCK_MOVEMENT_TYPE_LABELS[movement.type]}
                       </td>
                       <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                        {productNameById.get(movement.productId) ?? movement.productId}
+                        <ProductLabel label={productNameById.get(movement.productId) ?? movement.productId} />
                       </td>
                       <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                         {warehouseNameById.get(movement.warehouseId) ?? movement.warehouseId}

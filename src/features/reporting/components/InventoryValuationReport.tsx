@@ -12,6 +12,7 @@ import {
 } from '../../../shared/styles/classNames';
 import { formatMoney } from '../../../shared/utils/format';
 import { useInventoryValuation } from '../hooks/useReports';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 interface InventoryValuationReportProps {
   warehouseOptions: SelectOption[];
@@ -64,7 +65,7 @@ export function InventoryValuationReport({
                   {data.items.map((row) => (
                     <tr key={`${row.productId}-${row.warehouseId}`} className={TABLE_ROW_CLASS_NAME}>
                       <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                        {productNameById.get(row.productId) ?? row.productId}
+                        <ProductLabel label={productNameById.get(row.productId) ?? row.productId} />
                       </td>
                       <td className={`${TABLE_CELL_CLASS_NAME} text-text-muted`}>
                         {categoryNameById.get(row.categoryId) ?? row.categoryId}

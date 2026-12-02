@@ -22,6 +22,8 @@ there and keep everything else quiet:
   `@fontsource-variable/plus-jakarta-sans`). Page titles are extra-bold and tight;
   tables use tabular figures so quantities line up.
 - **No all-caps labels.** Group headings, detail labels and table headers are sentence case.
+- **SKUs are rack labels:** `SkuLabel` (and `ProductLabel` for a `SKU · name` string) is
+  the one decorative element, used wherever a product appears in a table.
 - Shared class combinations (inputs, buttons, tables) live in
   `shared/styles/classNames.ts`; a restyle starts there and in the `@theme` block.
 
