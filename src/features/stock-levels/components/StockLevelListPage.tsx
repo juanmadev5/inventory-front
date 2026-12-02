@@ -13,6 +13,7 @@ import {
 import { toNameMap } from '../../../shared/utils/format';
 import { toSelectOptions } from '../../../shared/utils/options';
 import { useProductOptions } from '../../products/hooks/useProductOptions';
+import { formatProductLabel } from '../../products/utils/productLabel';
 import { useWarehouseOptions } from '../../warehouses/hooks/useWarehouseOptions';
 import { useStockLevels } from '../hooks/useStockLevels';
 import { calculateQuantityAvailable } from '../utils/calculateQuantityAvailable';
@@ -22,7 +23,7 @@ export function StockLevelListPage() {
   const productOptions = useProductOptions();
   const warehouseOptions = useWarehouseOptions();
 
-  const productNameById = toNameMap(productOptions, (product) => product.name);
+  const productNameById = toNameMap(productOptions, formatProductLabel);
   const warehouseNameById = toNameMap(warehouseOptions, (warehouse) => warehouse.name);
 
   return (
@@ -33,7 +34,7 @@ export function StockLevelListPage() {
         <OptionSelect
           aria-label="Filtrar por producto"
           placeholder="Todos los productos"
-          options={toSelectOptions(productOptions, (product) => product.name)}
+          options={toSelectOptions(productOptions, formatProductLabel)}
           value={filters.productId ?? ''}
           onChange={(event) =>
             setFilters({ ...filters, productId: event.target.value || undefined })
