@@ -4,7 +4,7 @@ Aplicación web de [`inventory-api`](https://github.com/juanmadev5/inventory-sys
 catálogo, stock en varios almacenes, compras, ventas, conteos cíclicos, reportes y
 administración para una sola organización.
 
-![Pendientes: lo que está esperando que alguien actúe](docs/screenshots/dashboard.png)
+![Pendientes: lo que está esperando que alguien actúe](docs/screenshots/pendientes.png)
 
 ## Qué hace
 
@@ -33,16 +33,16 @@ La API aplica las mismas reglas; ver su
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/stock-levels.png" alt="Niveles de stock por almacén"></td>
-    <td><img src="docs/screenshots/dark-mode.png" alt="La misma pantalla en modo oscuro"></td>
+    <td><img src="docs/screenshots/niveles-de-stock.png" alt="Niveles de stock por almacén"></td>
+    <td><img src="docs/screenshots/modo-oscuro.png" alt="La misma pantalla en modo oscuro"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/products.png" alt="Catálogo de productos con importación y exportación CSV"></td>
-    <td><img src="docs/screenshots/sales-order-detail.png" alt="Una orden de venta despachada"></td>
+    <td><img src="docs/screenshots/productos.png" alt="Catálogo de productos con importación y exportación CSV"></td>
+    <td><img src="docs/screenshots/orden-de-venta.png" alt="Una orden de venta despachada"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/stock-alerts.png" alt="Alertas de stock bajo activas"></td>
-    <td><img src="docs/screenshots/reporting.png" alt="Reporte de valoración de inventario"></td>
+    <td><img src="docs/screenshots/alertas-de-stock.png" alt="Alertas de stock bajo activas"></td>
+    <td><img src="docs/screenshots/reportes.png" alt="Reporte de valoración de inventario"></td>
   </tr>
 </table>
 
@@ -50,7 +50,7 @@ El modo claro u oscuro sigue la configuración del sistema hasta que elijas uno 
 botón que está junto a la marca. En el celular, la barra lateral se esconde detrás del
 botón **Menú** y las tablas anchas se desplazan horizontalmente.
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Niveles de stock en un celular" width="300"></p>
+<p align="center"><img src="docs/screenshots/movil.png" alt="Niveles de stock en un celular" width="300"></p>
 
 ## Cómo funciona el inicio de sesión
 
