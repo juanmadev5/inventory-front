@@ -8,6 +8,7 @@ import {
 } from '../styles/classNames';
 import { formatMoney } from '../utils/format';
 import { lineSubtotal, remainingQuantity } from '../utils/orderMath';
+import { ProductLabel } from './ProductLabel';
 
 /** A purchase or sales order line, normalized: fulfilled = received/shipped, unitAmount = cost/price. */
 export interface OrderLineView {
@@ -53,7 +54,7 @@ export function OrderLinesTable({
             return (
               <tr key={line.id} className={TABLE_ROW_CLASS_NAME}>
                 <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                  {productNameById.get(line.productId) ?? line.productId}
+                  <ProductLabel label={productNameById.get(line.productId) ?? line.productId} />
                 </td>
                 <td className={`${TABLE_CELL_CLASS_NAME} text-right text-text`}>
                   {line.quantityOrdered}

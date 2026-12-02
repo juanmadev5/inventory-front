@@ -18,6 +18,7 @@ import { useReorderThresholdMutations } from '../hooks/useReorderThresholdMutati
 import { useReorderThresholds } from '../hooks/useReorderThresholds';
 import type { CreateReorderThresholdInput, ReorderThreshold } from '../types/stockAlert';
 import { ReorderThresholdFormDialog } from './ReorderThresholdFormDialog';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 interface ReorderThresholdTableProps {
   productOptions: SelectOption[];
@@ -115,7 +116,7 @@ export function ReorderThresholdTable({
                 {data.items.map((threshold) => (
                   <tr key={threshold.id} className={TABLE_ROW_CLASS_NAME}>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                      {productNameById.get(threshold.productId) ?? threshold.productId}
+                      <ProductLabel label={productNameById.get(threshold.productId) ?? threshold.productId} />
                     </td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                       {warehouseNameById.get(threshold.warehouseId) ?? threshold.warehouseId}

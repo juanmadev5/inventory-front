@@ -32,6 +32,7 @@ import {
 import { ProductCreateDialog, type ProductCreateFormValues } from './ProductCreateDialog';
 import { ProductEditDialog, type ProductEditFormValues } from './ProductEditDialog';
 import { ProductImportDialog } from './ProductImportDialog';
+import { SkuLabel } from '../../../shared/components/SkuLabel';
 
 export function ProductListPage() {
   const { data, isLoading, error, page, setPage, filters, setFilters, refetch } = useProducts();
@@ -191,7 +192,9 @@ export function ProductListPage() {
               <tbody>
                 {data.items.map((product) => (
                   <tr key={product.id} className={TABLE_ROW_CLASS_NAME}>
-                    <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>{product.sku}</td>
+                    <td className={TABLE_CELL_CLASS_NAME}>
+                      <SkuLabel sku={product.sku} />
+                    </td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>{product.name}</td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text-muted`}>
                       {categoryNameById.get(product.categoryId) ?? product.categoryId}

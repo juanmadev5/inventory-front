@@ -1,28 +1,20 @@
-import { useAuth } from '../hooks/useAuth';
+import { BrandMark } from './BrandMark';
 
 interface TopbarProps {
   onToggleNav: () => void;
 }
 
+/** Phones and small tablets only - at `md:` and up the sidebar carries the brand and the session. */
 export function Topbar({ onToggleNav }: TopbarProps) {
-  const { email, logout } = useAuth();
-
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-border bg-surface px-4 py-3 md:px-6">
+    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-ink px-4 py-3 md:hidden">
+      <BrandMark on="ink" />
       <button
         type="button"
         onClick={onToggleNav}
-        className="rounded-md border border-border px-2 py-1 text-sm md:hidden"
+        className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary"
       >
         Menú
-      </button>
-      <p className="truncate text-sm text-text-muted">{email}</p>
-      <button
-        type="button"
-        onClick={() => void logout()}
-        className="rounded-md border border-border px-3 py-1.5 text-sm text-text hover:bg-background"
-      >
-        Cerrar sesión
       </button>
     </header>
   );

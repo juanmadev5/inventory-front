@@ -22,7 +22,7 @@ export function ListState({
 }: ListStateProps) {
   if (isLoading) {
     return (
-      <div className="py-8 text-center">
+      <div className="rounded-lg border border-dashed border-border-strong bg-surface-muted px-4 py-12 text-center">
         <InlineMessage message={loadingMessage} />
       </div>
     );
@@ -30,7 +30,7 @@ export function ListState({
 
   if (error) {
     return (
-      <div className="py-8 text-center">
+      <div className="rounded-lg border border-dashed border-border-strong bg-surface-muted px-4 py-12 text-center">
         <InlineMessage message={error.message} tone="danger" />
       </div>
     );
@@ -38,7 +38,7 @@ export function ListState({
 
   if (isEmpty) {
     return (
-      <div className="py-8 text-center">
+      <div className="rounded-lg border border-dashed border-border-strong bg-surface-muted px-4 py-12 text-center">
         <InlineMessage message={emptyMessage} />
       </div>
     );

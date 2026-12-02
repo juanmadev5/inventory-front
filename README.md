@@ -4,12 +4,13 @@ Web app for [`inventory-api`](https://github.com/juanmadev5/inventory-system-api
 catalog, stock across warehouses, purchasing, sales, cycle counts, reporting and
 administration for a single organisation. The interface is in Spanish.
 
-![Stock levels across warehouses](docs/screenshots/stock-levels.png)
+![The home screen: what is waiting for someone right now](docs/screenshots/dashboard.png)
 
 ## Features
 
 | Area | What you can do |
 |---|---|
+| **Home** | What is waiting for someone: products under their reorder point, sales orders to ship, purchase orders to receive, open cycle counts. |
 | **Catalog** | Categories (optionally nested under a parent), products with SKU and unit of measure, warehouses. Products can be imported and exported as CSV. |
 | **Stock** | On-hand, reserved and available quantity per product and warehouse; the movement ledger; transfers between warehouses; manual adjustments (admins only). |
 | **Low-stock alerts** | Reorder thresholds per product and warehouse, and the list of active alerts with the suggested reorder quantity. |
@@ -32,6 +33,10 @@ The API enforces the same rules - see its
 
 <table>
   <tr>
+    <td><img src="docs/screenshots/stock-levels.png" alt="Stock levels across warehouses"></td>
+    <td><img src="docs/screenshots/dark-mode.png" alt="The same screen in dark mode"></td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/products.png" alt="Product catalog with CSV import and export"></td>
     <td><img src="docs/screenshots/sales-order-detail.png" alt="A shipped sales order"></td>
   </tr>
@@ -41,8 +46,9 @@ The API enforces the same rules - see its
   </tr>
 </table>
 
-The layout adapts to phones: the sidebar collapses behind a **Menú** button and wide
-tables scroll horizontally.
+Light and dark mode follow the system setting until you pick one with the switch next to
+the brand. The layout adapts to phones: the sidebar collapses behind a **Menú** button and
+wide tables scroll horizontally.
 
 <p align="center"><img src="docs/screenshots/mobile.png" alt="Stock levels on a phone" width="300"></p>
 
