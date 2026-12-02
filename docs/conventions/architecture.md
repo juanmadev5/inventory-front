@@ -15,6 +15,7 @@ logic, tangled cross-feature dependencies), not preemptively.
 src/
   app/
     router.tsx                # the one place routes, layouts, and the auth loader meet
+                              # (every screen but login/home is a lazy route chunk)
   shared/                      # cross-feature infra, owned by no single feature
     components/                # layout, ErrorBoundary, RequireRole, Pagination, ...
     hooks/                      # useAuth, usePaginatedResource
