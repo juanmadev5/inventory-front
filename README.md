@@ -1,8 +1,8 @@
 # inventory-front
 
-Web app for [`inventory-api`](../inventory-system-api/README.md): catalog, stock across
-warehouses, purchasing, sales, cycle counts, reporting and administration for a single
-organisation. The interface is in Spanish.
+Web app for [`inventory-api`](https://github.com/juanmadev5/inventory-system-api):
+catalog, stock across warehouses, purchasing, sales, cycle counts, reporting and
+administration for a single organisation. The interface is in Spanish.
 
 ![Stock levels across warehouses](docs/screenshots/stock-levels.png)
 
@@ -28,7 +28,7 @@ Each screen only offers the actions the signed-in user's role allows:
 | `ADMIN` | All of the above, plus stock adjustments, users, the audit trail and webhooks. |
 
 The API enforces the same rules - see its
-[roles and permissions spec](../inventory-system-api/docs/specs/06-roles-and-permissions/requirements.md).
+[roles and permissions spec](https://github.com/juanmadev5/inventory-system-api/blob/main/docs/specs/06-roles-and-permissions/requirements.md).
 
 <table>
   <tr>
@@ -40,6 +40,11 @@ The API enforces the same rules - see its
     <td><img src="docs/screenshots/reporting.png" alt="Inventory valuation report"></td>
   </tr>
 </table>
+
+The layout adapts to phones: the sidebar collapses behind a **Menú** button and wide
+tables scroll horizontally.
+
+<p align="center"><img src="docs/screenshots/mobile.png" alt="Stock levels on a phone" width="300"></p>
 
 ## How sign-in works
 
@@ -62,7 +67,7 @@ by every request in flight) before the request is replayed. Details in
 **Prerequisites:** Node.js 20.19+ (or 22.12+), [pnpm](https://pnpm.io) (never npm or
 yarn), and a running `inventory-api`.
 
-1. Start the API as its [README](../inventory-system-api/README.md#getting-started)
+1. Start the API as its [README](https://github.com/juanmadev5/inventory-system-api#getting-started)
    describes, with this app's origin allowed for CORS in its `.env`:
    ```sh
    CORS_ALLOWED_ORIGINS=http://localhost:5173
