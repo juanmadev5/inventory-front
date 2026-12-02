@@ -10,6 +10,7 @@ import {
   TABLE_WRAPPER_CLASS_NAME,
 } from '../../../shared/styles/classNames';
 import { useStockAlerts } from '../hooks/useStockAlerts';
+import { ProductLabel } from '../../../shared/components/ProductLabel';
 
 interface StockAlertTableProps {
   warehouseOptions: SelectOption[];
@@ -58,7 +59,7 @@ export function StockAlertTable({
                 {data.items.map((alert) => (
                   <tr key={alert.id} className={TABLE_ROW_CLASS_NAME}>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
-                      {productNameById.get(alert.productId) ?? alert.productId}
+                      <ProductLabel label={productNameById.get(alert.productId) ?? alert.productId} />
                     </td>
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                       {warehouseNameById.get(alert.warehouseId) ?? alert.warehouseId}

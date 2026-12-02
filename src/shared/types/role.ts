@@ -12,6 +12,13 @@ export const Role = {
 
 export type Role = (typeof Role)[keyof typeof Role];
 
+/** How a role is named on screen - shared by the user list and the signed-in user's badge. */
+export const ROLE_LABELS: Record<Role, string> = {
+  [Role.Staff]: 'Operador',
+  [Role.Manager]: 'Encargado',
+  [Role.Admin]: 'Administrador',
+};
+
 const ROLE_RANK: Record<Role, number> = {
   [Role.Staff]: 1,
   [Role.Manager]: 2,

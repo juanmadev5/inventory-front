@@ -19,7 +19,7 @@ import { UserListPage } from '../features/users/components/UserListPage';
 import { WarehouseListPage } from '../features/warehouses/components/WarehouseListPage';
 import { WebhookListPage } from '../features/webhooks/components/WebhookListPage';
 import { AppLayout } from '../shared/components/AppLayout';
-import { DashboardPage } from '../shared/components/DashboardPage';
+import { DashboardPage } from '../features/dashboard/components/DashboardPage';
 import { RouteErrorBoundary } from '../shared/components/RouteErrorBoundary';
 import { ROUTES } from '../shared/config/routes';
 import { redirectIfAuthenticatedLoader, requireAuthLoader } from '../shared/routing/guards';

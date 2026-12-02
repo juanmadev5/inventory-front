@@ -1,4 +1,7 @@
 const LOCALE = 'es';
+
+/** Joins a product's SKU and name in every product label (`formatProductLabel`, `ProductLabel`). */
+export const PRODUCT_LABEL_SEPARATOR = ' · ';
 const EMPTY_VALUE = '—';
 
 const dateTimeFormatter = new Intl.DateTimeFormat(LOCALE, {
