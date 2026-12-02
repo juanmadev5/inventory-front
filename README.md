@@ -1,123 +1,124 @@
 # inventory-front
 
-Web app for [`inventory-api`](https://github.com/juanmadev5/inventory-system-api):
-catalog, stock across warehouses, purchasing, sales, cycle counts, reporting and
-administration for a single organisation. The interface is in Spanish.
+Aplicación web de [`inventory-api`](https://github.com/juanmadev5/inventory-system-api):
+catálogo, stock en varios almacenes, compras, ventas, conteos cíclicos, reportes y
+administración para una sola organización.
 
-![The home screen: what is waiting for someone right now](docs/screenshots/dashboard.png)
+![Pendientes: lo que está esperando que alguien actúe](docs/screenshots/dashboard.png)
 
-## Features
+## Qué hace
 
-| Area | What you can do |
+| Área | Qué se puede hacer |
 |---|---|
-| **Home** | What is waiting for someone: products under their reorder point, sales orders to ship, purchase orders to receive, open cycle counts. |
-| **Catalog** | Categories (optionally nested under a parent), products with SKU and unit of measure, warehouses. Products can be imported and exported as CSV. |
-| **Stock** | On-hand, reserved and available quantity per product and warehouse; the movement ledger; transfers between warehouses; manual adjustments (admins only). |
-| **Low-stock alerts** | Reorder thresholds per product and warehouse, and the list of active alerts with the suggested reorder quantity. |
-| **Purchasing** | Suppliers and purchase orders: draft, place, receive line by line (partial receipts included), cancel. |
-| **Sales** | Customers and sales orders: draft, confirm (reserves stock), ship line by line, cancel. |
-| **Cycle counts** | Count a whole warehouse or a selection of products, enter the counted quantities and approve to post the differences. |
-| **Reporting** | Inventory valuation, stock movement summary and stock aging. |
-| **Administration** | Users and roles, the audit trail, and webhook subscriptions (the signing secret is shown once). |
+| **Pendientes** | La pantalla de inicio muestra lo que espera acción: productos bajo el punto de reorden, órdenes de venta por despachar, órdenes de compra por recibir y conteos cíclicos abiertos. |
+| **Catálogo** | Categorías (con categoría padre opcional), productos con SKU y unidad de medida, y almacenes. Los productos se importan y exportan en CSV. |
+| **Stock** | Cantidad en mano, reservada y disponible por producto y almacén; el historial de movimientos; transferencias entre almacenes; ajustes manuales (solo administradores). |
+| **Alertas de stock bajo** | Umbrales de reorden por producto y almacén, y la lista de alertas activas con la cantidad sugerida para reponer. |
+| **Compras** | Proveedores y órdenes de compra: borrador, colocar, recibir línea por línea (con recepciones parciales) y cancelar. |
+| **Ventas** | Clientes y órdenes de venta: borrador, confirmar (reserva el stock), despachar línea por línea y cancelar. |
+| **Conteos cíclicos** | Contar un almacén entero o una selección de productos, cargar lo contado y aprobar para registrar las diferencias. |
+| **Reportes** | Valoración de inventario, resumen de movimientos y antigüedad de stock. |
+| **Administración** | Usuarios y roles, auditoría y webhooks (el secreto de firma se muestra una sola vez). |
 
-Each screen only offers the actions the signed-in user's role allows:
+Cada pantalla ofrece solo las acciones que permite el rol del usuario:
 
-| Role | Can |
+| Rol | Puede |
 |---|---|
-| `STAFF` | See everything operational; receive purchase orders, ship sales orders, transfer stock, run cycle counts. |
-| `MANAGER` | All of the above, plus edit the catalog, suppliers and customers, manage purchase and sales orders, reorder thresholds, approve counts and see reports. |
-| `ADMIN` | All of the above, plus stock adjustments, users, the audit trail and webhooks. |
+| Operador (`STAFF`) | Ver todo lo operativo; recibir órdenes de compra, despachar órdenes de venta, transferir stock y hacer conteos. |
+| Encargado (`MANAGER`) | Todo lo anterior, más editar el catálogo, proveedores y clientes, gestionar órdenes de compra y venta, umbrales de reorden, aprobar conteos y ver reportes. |
+| Administrador (`ADMIN`) | Todo lo anterior, más ajustes de stock, usuarios, auditoría y webhooks. |
 
-The API enforces the same rules - see its
-[roles and permissions spec](https://github.com/juanmadev5/inventory-system-api/blob/main/docs/specs/06-roles-and-permissions/requirements.md).
+La API aplica las mismas reglas; ver su
+[spec de roles y permisos](https://github.com/juanmadev5/inventory-system-api/blob/main/docs/specs/06-roles-and-permissions/requirements.md).
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/stock-levels.png" alt="Stock levels across warehouses"></td>
-    <td><img src="docs/screenshots/dark-mode.png" alt="The same screen in dark mode"></td>
+    <td><img src="docs/screenshots/stock-levels.png" alt="Niveles de stock por almacén"></td>
+    <td><img src="docs/screenshots/dark-mode.png" alt="La misma pantalla en modo oscuro"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/products.png" alt="Product catalog with CSV import and export"></td>
-    <td><img src="docs/screenshots/sales-order-detail.png" alt="A shipped sales order"></td>
+    <td><img src="docs/screenshots/products.png" alt="Catálogo de productos con importación y exportación CSV"></td>
+    <td><img src="docs/screenshots/sales-order-detail.png" alt="Una orden de venta despachada"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/stock-alerts.png" alt="Active low-stock alerts"></td>
-    <td><img src="docs/screenshots/reporting.png" alt="Inventory valuation report"></td>
+    <td><img src="docs/screenshots/stock-alerts.png" alt="Alertas de stock bajo activas"></td>
+    <td><img src="docs/screenshots/reporting.png" alt="Reporte de valoración de inventario"></td>
   </tr>
 </table>
 
-Light and dark mode follow the system setting until you pick one with the switch next to
-the brand. The layout adapts to phones: the sidebar collapses behind a **Menú** button and
-wide tables scroll horizontally.
+El modo claro u oscuro sigue la configuración del sistema hasta que elijas uno con el
+botón que está junto a la marca. En el celular, la barra lateral se esconde detrás del
+botón **Menú** y las tablas anchas se desplazan horizontalmente.
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Stock levels on a phone" width="300"></p>
+<p align="center"><img src="docs/screenshots/mobile.png" alt="Niveles de stock en un celular" width="300"></p>
 
-## How sign-in works
+## Cómo funciona el inicio de sesión
 
-Email and password against `POST /api/v1/auth/login`. The short-lived access token is
-kept **in memory only**; the session survives reloads through the API's `HttpOnly`
-refresh token cookie, and an expired access token is renewed transparently (once, shared
-by every request in flight) before the request is replayed. Details in
-[docs/auth.md](docs/auth.md).
+Correo y contraseña contra `POST /api/v1/auth/login`. El token de acceso dura poco y se
+guarda **solo en memoria**. La sesión sobrevive a una recarga gracias a la cookie
+`HttpOnly` con el refresh token de la API. Cuando el token de acceso vence, se renueva
+solo, una vez para todas las peticiones en curso, y la petición se reintenta. El detalle
+está en [docs/auth.md](docs/auth.md).
 
 ## Stack
 
-- React 19 + TypeScript, built with Vite
-- Tailwind CSS v4 with semantic color tokens ([styling](docs/conventions/styling.md))
-- React Router v7 (data mode), Zustand, Axios
-- React Hook Form + Zod for forms
-- Vitest, React Testing Library and MSW for tests
+- React 19 + TypeScript, compilado con Vite
+- Tailwind CSS v4 con tokens de color semánticos ([estilos](docs/conventions/styling.md))
+- React Router v7 (data mode), Zustand y Axios
+- React Hook Form + Zod para los formularios
+- Vitest, React Testing Library y MSW para los tests
 
-## Getting started
+## Cómo levantarlo
 
-**Prerequisites:** Node.js 20.19+ (or 22.12+), [pnpm](https://pnpm.io) (never npm or
-yarn), and a running `inventory-api`.
+**Requisitos:** Node.js 20.19+ (o 22.12+), [pnpm](https://pnpm.io) (nunca npm ni yarn)
+y `inventory-api` corriendo.
 
-1. Start the API as its [README](https://github.com/juanmadev5/inventory-system-api#getting-started)
-   describes, with this app's origin allowed for CORS in its `.env`:
+1. Levanta la API como indica su
+   [README](https://github.com/juanmadev5/inventory-system-api#getting-started), con el
+   origen de esta app permitido para CORS en su `.env`:
    ```sh
    CORS_ALLOWED_ORIGINS=http://localhost:5173
    ```
-2. Install and configure:
+2. Instala y configura:
    ```sh
    pnpm install
-   cp .env.example .env   # VITE_API_BASE_URL defaults to http://localhost:8081
+   cp .env.example .env   # VITE_API_BASE_URL apunta por defecto a http://localhost:8081
    ```
-3. Run it:
+3. Arráncala:
    ```sh
    pnpm dev
    ```
-4. Open <http://localhost:5173> and sign in with the API's bootstrap admin
-   (`APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` from the API's `.env`). Create everyone else
-   from **Usuarios**.
+4. Abre <http://localhost:5173> y entra con el administrador inicial de la API
+   (`APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` del `.env` de la API). Al resto de los
+   usuarios se los crea desde **Usuarios**.
 
-## Commands
+## Comandos
 
-| Command | Purpose |
+| Comando | Para qué |
 |---|---|
-| `pnpm dev` | Start the Vite dev server on port 5173 |
-| `pnpm build` | Type-check (`tsc -b`) and build for production into `dist/` |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm lint` | Run ESLint |
-| `pnpm test` | Run the test suite once |
+| `pnpm dev` | Levanta el servidor de desarrollo de Vite en el puerto 5173 |
+| `pnpm build` | Chequea tipos (`tsc -b`) y compila para producción en `dist/` |
+| `pnpm preview` | Sirve localmente la build de producción |
+| `pnpm lint` | Corre ESLint |
+| `pnpm test` | Corre los tests una vez |
 
-## Project structure
+## Estructura
 
 ```
 src/
-  app/          router wiring
-  shared/       API client, auth store, layout, shared components, config, utils
-  features/     one folder per domain area (products, sales-orders, webhooks, ...),
-                each with its own components/, hooks/, services/ and types/
-docs/           conventions, the auth design and screenshots
+  app/          configuración del router
+  shared/       cliente de la API, store de sesión, layout, componentes y utilidades compartidas
+  features/     una carpeta por área (products, sales-orders, webhooks, ...),
+                cada una con sus components/, hooks/, services/ y types/
+docs/           convenciones, diseño de la autenticación y capturas
 public/
 ```
 
-The layout and its dependency rules are explained in
+La estructura y sus reglas de dependencias están explicadas en
 [docs/conventions/architecture.md](docs/conventions/architecture.md).
 
-## Contributing
+## Cómo contribuir
 
-Read [CLAUDE.md](CLAUDE.md) first: it lists the conventions in the order to read them
-(engineering, architecture, styling, API consumption, error handling, testing, git).
-Work branches off `dev` and comes back through a pull request.
+Empieza por [CLAUDE.md](CLAUDE.md): lista las convenciones en el orden en que hay que
+leerlas (ingeniería, arquitectura, estilos, consumo de la API, errores, tests y git). El
+trabajo sale de `dev` en una rama y vuelve por pull request.
