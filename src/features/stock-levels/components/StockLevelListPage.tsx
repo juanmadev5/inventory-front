@@ -67,9 +67,9 @@ export function StockLevelListPage() {
                 <tr>
                   <th className={TABLE_CELL_CLASS_NAME}>Producto</th>
                   <th className={TABLE_CELL_CLASS_NAME}>Almacén</th>
-                  <th className={TABLE_CELL_CLASS_NAME}>En mano</th>
-                  <th className={TABLE_CELL_CLASS_NAME}>Reservado</th>
-                  <th className={TABLE_CELL_CLASS_NAME}>Disponible</th>
+                  <th className={`${TABLE_CELL_CLASS_NAME} text-right`}>En mano</th>
+                  <th className={`${TABLE_CELL_CLASS_NAME} text-right`}>Reservado</th>
+                  <th className={`${TABLE_CELL_CLASS_NAME} text-right`}>Disponible</th>
                 </tr>
               </thead>
               <tbody>
@@ -81,13 +81,13 @@ export function StockLevelListPage() {
                     <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
                       {warehouseNameById.get(stockLevel.warehouseId) ?? stockLevel.warehouseId}
                     </td>
-                    <td className={`${TABLE_CELL_CLASS_NAME} text-text-muted`}>
+                    <td className={`${TABLE_CELL_CLASS_NAME} text-right text-text-muted`}>
                       {stockLevel.quantityOnHand}
                     </td>
-                    <td className={`${TABLE_CELL_CLASS_NAME} text-text-muted`}>
+                    <td className={`${TABLE_CELL_CLASS_NAME} text-right text-text-muted`}>
                       {stockLevel.quantityReserved}
                     </td>
-                    <td className={`${TABLE_CELL_CLASS_NAME} text-text`}>
+                    <td className={`${TABLE_CELL_CLASS_NAME} text-right font-medium text-text`}>
                       {calculateQuantityAvailable(
                         stockLevel.quantityOnHand,
                         stockLevel.quantityReserved,
